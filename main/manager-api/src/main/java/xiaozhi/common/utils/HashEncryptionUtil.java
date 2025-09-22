@@ -32,8 +32,8 @@ public class HashEncryptionUtil {
        try {
            md = MessageDigest.getInstance(algorithm);
        } catch (NoSuchAlgorithmException e) {
-           log.error("加密失败的算法：{}",algorithm);
-           throw new RuntimeException("加密失败，"+ algorithm +"哈希算法系统不支持");
+           log.error("Algorithms that failed encryption: {}",algorithm);
+           throw new RuntimeException("Encryption failed, "+ algorithm +" hash algorithm system does not support");
        }
        // 计算智能体id的MD5值
        byte[] messageDigest = md.digest(context.getBytes());

@@ -10,11 +10,11 @@ import lombok.Data;
  * 设备解绑表单
  */
 @Data
-@Schema(description = "设备解绑表单")
+@Schema(description = "Device unbind form")
 public class DeviceUnBindDTO implements Serializable {
 
-    @Schema(description = "设备ID")
-    @NotBlank(message = "设备ID不能为空")
+    @Schema(description = "Device ID")
+    @NotBlank(message = "Device ID cannot be empty")
     private String deviceId;
 
 }

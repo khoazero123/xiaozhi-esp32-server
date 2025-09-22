@@ -5,7 +5,7 @@ START TRANSACTION;
 
 
 -- intent_llm和function_call不设置函数列表
-update `ai_model_provider` set fields =  '[{"key":"llm","label":"LLM模型","type":"string"}]' where  id = 'SYSTEM_Intent_intent_llm';
+update `ai_model_provider` set fields =  '[{"key":"llm","label":"LLM Model","type":"string"}]' where  id = 'SYSTEM_Intent_intent_llm';
 update `ai_model_provider` set fields =  '[]' where  id = 'SYSTEM_Intent_function_call';
 update `ai_model_config` set config_json =  '{\"type\": \"intent_llm\", \"llm\": \"LLM_ChatGLMLLM\"}' where  id = 'Intent_intent_llm';
 UPDATE `ai_model_config` SET config_json = '{\"type\": \"function_call\"}' WHERE id = 'Intent_function_call';
@@ -18,25 +18,25 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_WEATHER',
         'Plugin',
         'get_weather',
-        '天气查询',
+        'Weather Query',
         JSON_ARRAY(
                 JSON_OBJECT(
                         'key', 'api_key',
                         'type', 'string',
-                        'label', '天气插件 API 密钥',
+                        'label', 'Weather Plugin API Key',
                         'default', (SELECT param_value FROM sys_params WHERE param_code = 'plugins.get_weather.api_key')
                 ),
                 JSON_OBJECT(
                         'key', 'default_location',
                         'type', 'string',
-                        'label', '默认查询城市',
+                        'label', 'Default Query City',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.get_weather.default_location')
                 ),
                 JSON_OBJECT(
                         'key', 'api_host',
                         'type', 'string',
-                        'label', '开发者 API Host',
+                        'label', 'Developer API Host',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.get_weather.api_host')
                 )
@@ -49,7 +49,7 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_MUSIC',
         'Plugin',
         'play_music',
-        '服务器音乐播放',
+        'Server Music Playback',
         JSON_ARRAY(),
         20, 0, NOW(), 0, NOW());
 
@@ -59,33 +59,33 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_NEWS_CHINANEWS',
         'Plugin',
         'get_news_from_chinanews',
-        '中新网新闻',
+        'China News Network News',
         JSON_ARRAY(
                 JSON_OBJECT(
                         'key', 'default_rss_url',
                         'type', 'string',
-                        'label', '默认 RSS 源',
+                        'label', 'Default RSS Source',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.get_news.default_rss_url')
                 ),
                 JSON_OBJECT(
                         'key', 'society_rss_url',
                         'type', 'string',
-                        'label', '社会新闻 RSS 地址',
+                        'label', 'Social News RSS Address',
                         'default',
                         'https://www.chinanews.com.cn/rss/society.xml'
                 ),
                 JSON_OBJECT(
                         'key', 'world_rss_url',
                         'type', 'string',
-                        'label', '国际新闻 RSS 地址',
+                        'label', 'International News RSS Address',
                         'default',
                         'https://www.chinanews.com.cn/rss/world.xml'
                 ),
                 JSON_OBJECT(
                         'key', 'finance_rss_url',
                         'type', 'string',
-                        'label', '财经新闻 RSS 地址',
+                        'label', 'Financial News RSS Address',
                         'default',
                         'https://www.chinanews.com.cn/rss/finance.xml'
                 )
@@ -98,12 +98,12 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_NEWS_NEWSNOW',
         'Plugin',
         'get_news_from_newsnow',
-        'newsnow新闻聚合',
+        'newsnow News Aggregation',
         JSON_ARRAY(
                 JSON_OBJECT(
                         'key', 'url',
                         'type', 'string',
-                        'label', '接口地址',
+                        'label', 'Interface Address',
                         'default',
                         'https://newsnow.busiyi.world/api/s?id='
                 )
@@ -117,26 +117,26 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_HA_GET_STATE',
         'Plugin',
         'hass_get_state',
-        'HomeAssistant设备状态查询',
+        'HomeAssistant Device Status Query',
         JSON_ARRAY(
                 JSON_OBJECT(
                         'key', 'base_url',
                         'type', 'string',
-                        'label', 'HA 服务器地址',
+                        'label', 'HA Server Address',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.home_assistant.base_url')
                 ),
                 JSON_OBJECT(
                         'key', 'api_key',
                         'type', 'string',
-                        'label', 'HA API 访问令牌',
+                        'label', 'HA API Access Token',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.home_assistant.api_key')
                 ),
                 JSON_OBJECT(
                         'key', 'devices',
                         'type', 'array',
-                        'label', '设备列表（名称,实体ID;…）',
+                        'label', 'Device List (Name, Entity ID;…)',
                         'default',
                         (SELECT param_value FROM sys_params WHERE param_code = 'plugins.home_assistant.devices')
                 )
@@ -149,7 +149,7 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_HA_SET_STATE',
         'Plugin',
         'hass_set_state',
-        'HomeAssistant设备状态修改',
+        'HomeAssistant Device Status Modification',
         JSON_ARRAY(),
         60, 0, NOW(), 0, NOW());
 
@@ -159,7 +159,7 @@ INSERT INTO ai_model_provider (id, model_type, provider_code, name, fields,
 VALUES ('SYSTEM_PLUGIN_HA_PLAY_MUSIC',
         'Plugin',
         'hass_play_music',
-        'HomeAssistant音乐播放',
+        'HomeAssistant Music Playback',
         JSON_ARRAY(),
         70, 0, NOW(), 0, NOW());
 
@@ -177,12 +177,12 @@ WHERE param_code LIKE 'plugins.%';
 -- ===============================
 CREATE TABLE IF NOT EXISTS ai_agent_plugin_mapping
 (
-    id         BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
-    agent_id   VARCHAR(32) NOT NULL COMMENT '智能体ID',
-    plugin_id  VARCHAR(32) NOT NULL COMMENT '插件ID',
-    param_info JSON        NOT NULL COMMENT '参数信息',
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT 'Primary Key',
+    agent_id   VARCHAR(32) NOT NULL COMMENT 'Agent ID',
+    plugin_id  VARCHAR(32) NOT NULL COMMENT 'Plugin ID',
+    param_info JSON        NOT NULL COMMENT 'Parameter Information',
     UNIQUE KEY uk_agent_provider (agent_id, plugin_id)
-) COMMENT 'Agent与插件的唯一映射表';
+) COMMENT 'Unique mapping table between Agent and plug-in';
 
 
 COMMIT;

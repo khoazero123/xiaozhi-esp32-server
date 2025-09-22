@@ -4,14 +4,14 @@ SET fields = JSON_ARRAY(
     JSON_OBJECT(
         'key', 'url',
         'type', 'string',
-        'label', '接口地址',
+        'label', 'Interface Address',
         'default', 'https://newsnow.busiyi.world/api/s?id='
     ),
     JSON_OBJECT(
         'key', 'news_sources',
         'type', 'string',
-        'label', '新闻源配置',
-        'default', '澎湃新闻;百度热搜;财联社'
+        'label', 'News Source Configuration',
+        'default', 'Pengpai News;Baidu Hot Search;Cailian Press'
     )
 )
 WHERE provider_code = 'get_news_from_newsnow' 

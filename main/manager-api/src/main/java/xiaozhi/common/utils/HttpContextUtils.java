@@ -71,15 +71,15 @@ public class HttpContextUtils {
     }
 
     public static String getLanguage() {
-        // 默认语言
-        String defaultLanguage = "zh-CN";
+        // Default language
+        String defaultLanguage = "en";
         // request
         HttpServletRequest request = getHttpServletRequest();
         if (request == null) {
             return defaultLanguage;
         }
 
-        // 请求语言
+        // Request language
         defaultLanguage = request.getHeader(HttpHeaders.ACCEPT_LANGUAGE);
 
         return defaultLanguage;

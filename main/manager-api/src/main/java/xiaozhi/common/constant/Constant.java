@@ -231,9 +231,9 @@ public interface Constant {
 
     @Getter
     enum ChatHistoryConfEnum {
-        IGNORE(0, "不记录"),
-        RECORD_TEXT(1, "记录文本"),
-        RECORD_TEXT_AUDIO(2, "文本音频都记录");
+        IGNORE(0, "Do not record"),
+        RECORD_TEXT(1, "Record text"),
+        RECORD_TEXT_AUDIO(2, "Text and audio are recorded");
 
         private final int code;
         private final String name;

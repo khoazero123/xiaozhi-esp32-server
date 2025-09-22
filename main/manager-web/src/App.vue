@@ -83,7 +83,7 @@ export default {
         'color: #409EFF; font-weight: bold;'
       );
       console.info(
-        '按下 Alt+C 组合键或在控制台运行 checkCDNCacheStatus() 可以查看CDN缓存状态'
+        'Press the Alt+C key combination or run checkCDNCacheStatus() in the console to view the CDN cache status'
       );
 
       // 检查Service Worker状态
@@ -164,7 +164,7 @@ export default {
                 }
           }
         } catch (error) {
-          console.error('检查Service Worker状态失败:', error);
+          console.error('Checking Service Worker status failed:', error);
         }
       } else {
           console.warn(this.$t('cache.swNotSupported'));

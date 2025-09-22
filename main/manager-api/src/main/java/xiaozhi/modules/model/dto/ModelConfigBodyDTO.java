@@ -7,7 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@Schema(description = "模型供应器/商")
+@Schema(description = "Model provider/supplier")
 public class ModelConfigBodyDTO {
 
     @Serial
@@ -16,27 +16,27 @@ public class ModelConfigBodyDTO {
     // @Schema(description = "模型类型(Memory/ASR/VAD/LLM/TTS)")
     // private String modelType;
     //
-    @Schema(description = "模型编码(如AliLLM、DoubaoTTS)")
+    @Schema(description = "Model encoding (such as AliLLM, DoubaoTTS)")
     private String modelCode;
 
-    @Schema(description = "模型名称")
+    @Schema(description = "Model name")
     private String modelName;
 
-    @Schema(description = "是否默认配置(0否 1是)")
+    @Schema(description = "Is it configured by default (0 for no, 1 for yes)")
     private Integer isDefault;
 
-    @Schema(description = "是否启用")
+    @Schema(description = "Is it enabled")
     private Integer isEnabled;
 
-    @Schema(description = "模型配置(JSON格式)")
+    @Schema(description = "Model configuration(JSON format)")
     private JSONObject configJson;
 
-    @Schema(description = "官方文档链接")
+    @Schema(description = "Official document link")
     private String docLink;
 
-    @Schema(description = "备注")
+    @Schema(description = "Remark")
     private String remark;
 
-    @Schema(description = "排序")
+    @Schema(description = "Sort")
     private Integer sort;
 }

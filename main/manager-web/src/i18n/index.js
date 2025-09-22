@@ -24,7 +24,7 @@ const getDefaultLanguage = () => {
 
 const i18n = new VueI18n({
   locale: getDefaultLanguage(),
-  fallbackLocale: 'zh_CN',
+  fallbackLocale: 'en',
   messages: {
     'zh_CN': zhCN,
     'zh_TW': zhTW,

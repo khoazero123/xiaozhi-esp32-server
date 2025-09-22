@@ -316,7 +316,7 @@ public class ConfigServiceImpl implements ConfigService {
             result.put("voiceprint", voiceprintConfig);
         } catch (Exception e) {
             // 声纹配置获取失败时不影响其他功能
-            System.err.println("获取声纹配置失败: " + e.getMessage());
+            System.err.println("Get voiceprint configuration failed: " + e.getMessage());
         }
     }
 

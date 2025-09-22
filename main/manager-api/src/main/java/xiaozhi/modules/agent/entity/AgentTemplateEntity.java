@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 /**
- * 智能体配置模板表
+ * Agent configuration template table
  * 
  * @TableName ai_agent_template
  */
@@ -19,38 +19,38 @@ import lombok.Data;
 @Data
 public class AgentTemplateEntity implements Serializable {
     /**
-     * 智能体唯一标识
+     * Agent unique identifier
      */
     @TableId(type = IdType.ASSIGN_UUID)
     private String id;
 
     /**
-     * 智能体编码
+     * Agent code
      */
     private String agentCode;
 
     /**
-     * 智能体名称
+     * Agent name
      */
     private String agentName;
 
     /**
-     * 语音识别模型标识
+     * ASR model identifier
      */
     private String asrModelId;
 
     /**
-     * 语音活动检测标识
+     * VAD model identifier
      */
     private String vadModelId;
 
     /**
-     * 大语言模型标识
+     * LLM model identifier
      */
     private String llmModelId;
 
     /**
-     * VLLM模型标识
+     * VLLM model identifier
      */
     private String vllmModelId;
 

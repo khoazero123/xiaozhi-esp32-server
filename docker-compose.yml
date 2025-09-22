@@ -1,0 +1,101 @@
+# Docker安装全模块
+name: xiaozhi-esp32-server
+version: '3'
+services:
+  # Server模块
+  server:
+    image: docker.megavn.net/xiaozhi/xiaozhi-server:latest
+    build:
+      context: .
+      dockerfile: Dockerfile-server
+    depends_on:
+      - db
+      - redis
+    restart: always
+    networks:
+      - default
+    ports:
+      # ws server
+      - "8000:8000"
+      # HTTP service port, used for visual analysis interface
+      - "8003:8003"
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      # Configuration file directory
+      - ./data:/opt/xiaozhi-esp32-server/data
+      # Model file attachment is very important
+      - ./models/SenseVoiceSmall/model.pt:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall/model.pt
+
+  # manager-api和manager-web模块
+  web:
+    image: docker.megavn.net/xiaozhi/xiaozhi-web:latest
+    build:
+      context: .
+      dockerfile: Dockerfile-web
+    restart: always
+    networks:
+      - default
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      # Smart Control Panel
+      - "8002:8002"
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh&nullCatalogMeansCurrent=true&connectTimeout=30000&socketTimeout=30000&autoReconnect=true&failOverReadOnly=false&maxReconnects=10
+      - SPRING_DATASOURCE_DRUID_USERNAME=xiaozhi
+      - SPRING_DATASOURCE_DRUID_PASSWORD=123456
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PASSWORD=
+      - SPRING_DATA_REDIS_PORT=6379
+    volumes:
+      # Configuration file directory
+      - ./uploadfile:/uploadfile
+  # 数据库模块
+  db:
+    image: mysql:5.7
+    healthcheck:
+      test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
+      timeout: 45s
+      interval: 10s
+      retries: 10
+    restart: always
+    networks:
+      - default
+    volumes:
+      - "mysql:/var/lib/mysql"
+    expose:
+      - "3306:3306"
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - MYSQL_USER=xiaozhi
+      - MYSQL_PASSWORD=123456
+      # - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_ROOT_HOST=localhost
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_DATABASE=xiaozhi_esp32_server
+      - MYSQL_INITDB_ARGS="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci"
+  # redis模块
+  redis:
+    image: redis:6.2-alpine
+    volumes:
+      - "redis:/data"
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - default
+networks:
+  default:
+volumes:
+  mysql:
+  redis:

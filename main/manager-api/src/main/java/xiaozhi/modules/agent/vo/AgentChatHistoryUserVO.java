@@ -8,9 +8,9 @@ import lombok.Data;
  */
 @Data
 public class AgentChatHistoryUserVO {
-    @Schema(description = "聊天内容")
+    @Schema(description = "Chat content")
     private String content;
 
-    @Schema(description = "音频ID")
+    @Schema(description = "Audio ID")
     private String audioId;
 }

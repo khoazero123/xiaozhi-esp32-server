@@ -1,19 +1,19 @@
 -- LLM意图识别配置说明
 UPDATE `ai_model_config` SET 
 `doc_link` = NULL,
-`remark` = 'LLM意图识别配置说明：
-1. 使用独立的LLM进行意图识别
-2. 默认使用selected_module.LLM的模型
-3. 可以配置使用独立的LLM（如免费的ChatGLMLLM）
-4. 通用性强，但会增加处理时间
-配置说明：
-1. 在llm字段中指定使用的LLM模型
-2. 如果不指定，则使用selected_module.LLM的模型' WHERE `id` = 'Intent_intent_llm';
+`remark` = 'LLM Intent Recognition Configuration Instructions:
+1. Use a standalone LLM for intent recognition.
+2. The model in selected_module.LLM is used by default.
+3. You can configure a standalone LLM (such as the free ChatGLMLLM).
+4. This is highly versatile but increases processing time.
+Configuration Instructions:
+1. Specify the LLM model to use in the llm field.
+2. If not specified, the model in selected_module.LLM is used.' WHERE `id` = 'Intent_intent_llm';
 
 -- 函数调用意图识别配置说明
 UPDATE `ai_model_config` SET 
 `doc_link` = NULL,
-`remark` = '函数调用意图识别配置说明：
-1. 使用LLM的function_call功能进行意图识别
-2. 需要所选择的LLM支持function_call
-3. 按需调用工具，处理速度快' WHERE `id` = 'Intent_function_call';
+`remark` = 'Function Call Intent Recognition Configuration Instructions:
+1. Use the LLM\'s function_call feature for intent recognition
+2. Requires the selected LLM to support function_call
+3. Invoke the tool on demand for faster processing' WHERE `id` = 'Intent_function_call';
